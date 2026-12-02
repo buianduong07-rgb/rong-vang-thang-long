@@ -1,0 +1,12 @@
+/* RỒNG VÀNG THĂNG LONG – hiệu ứng & tương tác */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],RM=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(hover:hover)').matches;
+const qf=$('#qf');qf.innerHTML=qf.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');const qw=$$('#qf span');
+function sc(){$('#bar').style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight||1)})`;const r=qf.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(innerHeight*.5)));qw.forEach((w,i)=>w.classList.toggle('on',i/qw.length<p))}
+addEventListener('scroll',sc,{passive:true});sc();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.rv,.tl').forEach(e=>io.observe(e));
+const ls=$$('nav a[href^="#"]'),so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)ls.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});['bn','shop','pj','about','ct'].forEach(i=>so.observe($('#'+i)));
+$('#bg').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#bg').textContent=o?'✕':'☰'};$$('nav a').forEach(a=>a.addEventListener('click',()=>{$('#nav').classList.remove('open');$('#bg').textContent='☰'}));
+function setT(t){document.documentElement.dataset.theme=t;$$('#th button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));try{localStorage.setItem('rvtl',t)}catch(e){}}
+$('#th').onclick=e=>{if(e.target.dataset.t)setT(e.target.dataset.t)};try{const t=localStorage.getItem('rvtl');if(t)setT(t)}catch(e){}
+if(fine&&!RM)$$('.pc,.tl').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--rx',(.5-y)*6+'deg');c.style.setProperty('--ry',(x-.5)*8+'deg');c.style.setProperty('--gx',x*100+'%');c.style.setProperty('--gy',y*100+'%')});c.addEventListener('pointerleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')})});
+$('#cf').onsubmit=e=>{e.preventDefault();const n=new FormData(e.target).get('n').replace(/[<>&]/g,'');e.target.outerHTML=`<div class="ok"><b>Cảm ơn ${n}!</b><p>Đây là bản xem thử nên lời nhắn chưa được gửi đi. Bạn có thể nhắn ngay qua Zalo.</p><br><a class="btn" target="_blank" rel="noopener" href="https://zalo.me/0965527911">Nhắn Zalo</a></div>`};
